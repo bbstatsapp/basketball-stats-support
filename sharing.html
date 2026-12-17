@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Basketball Statsの共有ファイル.bbteam、.bbstats、.bbplayerの違い、書き出し・読み込み方法、共有時の注意点を説明します。">
+  <meta name="description" content="Basketball Statsの共有ファイル.bbteam、.bbstats、.bbplayer、.bbfolderの違い、書き出し・読み込み方法、重複時の扱いを説明します。">
   <meta name="theme-color" content="#087ff5">
   <title>ファイル共有｜Basketball Stats</title>
   <link rel="icon" href="assets/images/writer-icon.png">
@@ -37,13 +37,17 @@
       <h1>ファイル共有</h1>
       <p class="page-summary">
         チーム情報をWriter同士で渡す.bbteam、試合全体をReaderへ渡す.bbstats、
-        選手1人分をReaderへ渡す.bbplayerがあります。
+        選手1人分をReaderへ渡す.bbplayer、フォルダ階層と試合をまとめて渡す.bbfolderがあります。
         いずれもBasketball Stats専用の暗号化・検証済みファイルです。
       </p>
     </section>
 
     <div class="container prose section compact">
-      <h2>3つの共有ファイルの違い</h2>
+      <div class="important">
+        <strong>Writerのファイル入出力には全機能解放が必要です</strong>
+        <p>無料Writerでは、すべての形式の読み込み・書き出し・再共有ができません。Readerの試合・選手・フォルダの読み込みと再共有は無料です。<a href="writer.html#access">購入・復元について</a>。</p>
+      </div>
+      <h2>4つの共有ファイルの違い</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -52,6 +56,7 @@
               <th>.bbteam</th>
               <th>.bbstats</th>
               <th>.bbplayer</th>
+              <th>.bbfolder</th>
             </tr>
           </thead>
           <tbody>
@@ -60,30 +65,35 @@
               <td>1チームの登録情報</td>
               <td>保存済みの1試合全体</td>
               <td>1選手の複数試合成績</td>
+              <td>1フォルダと中のサブフォルダ・試合</td>
             </tr>
             <tr>
               <td><strong>主な内容</strong></td>
-              <td>チーム名、カテゴリ、淡色・濃色ユニホーム、背番号、選手名</td>
+              <td>チーム名、カテゴリ、タブごとの淡色・濃色ユニホームと背番号、選手名</td>
               <td>2チーム、選手、出場履歴、イベント、box score、シュート位置</td>
-              <td>対象選手の試合別box scoreとフィールドゴール位置</td>
+              <td>対象選手の試合別box score、フィールドゴール位置、手動で統合した登録の対応関係</td>
+              <td>フォルダ名・階層と、含まれる保存済み試合の全体</td>
             </tr>
             <tr>
               <td><strong>含まれないもの</strong></td>
               <td>試合、スタッツ、出場履歴</td>
               <td>端末パス、Apple Account、端末識別子</td>
               <td>他選手、交代履歴、チーム全イベント、チームbox score</td>
+              <td>記録途中の試合、ゴミ箱内の試合・フォルダ</td>
             </tr>
             <tr>
               <td><strong>読み込むアプリ</strong></td>
               <td>Writer</td>
-              <td>Reader</td>
-              <td>Reader</td>
+              <td>Writer／Reader</td>
+              <td>Writer／Reader</td>
+              <td>Writer／Reader</td>
             </tr>
             <tr>
               <td><strong>主な用途</strong></td>
               <td>別のWriterで同じチーム登録を使う</td>
               <td>試合を丸ごとReaderで見る</td>
               <td>特定選手の成績を継続して共有する</td>
+              <td>大会や期間ごとの試合を階層ごと共有する</td>
             </tr>
           </tbody>
         </table>
@@ -129,22 +139,45 @@
         Files、AirDrop、メールなどで受け取った.bbteamを直接Writerで開くこともできます。
         Readerでは.bbteamを読み込みません。
       </p>
-
-      <h2>Readerへ試合・選手を読み込む</h2>
       <p>
-        Reader右上の読み込みボタン、または空画面の「ファイルを選択」から.bbstats／.bbplayerを選びます。
+        現在のWriterは、従来の色・背番号1組の.bbteamと、番号タブ・色タブを含む新しい形式を読み込めます。
+        新しいWriterが書き出す.bbteamを受け取る側も、最新のWriterへ更新してください。
+      </p>
+
+      <h2>Readerへ試合・選手・フォルダを読み込む</h2>
+      <p>
+        Reader右上の読み込みボタン、または空画面の「ファイルを選択」から.bbstats／.bbplayer／.bbfolderを選びます。
         Filesなどで受け取ったファイルを直接Readerで開くこともできます。
       </p>
       <p>
         Readerはファイルサイズ、暗号認証、形式、内容の整合性、checksumなどを確認します。
         一部のファイルが不正でも、同時に選んだ正常なファイルは読み込まれます。
       </p>
+      <p>全機能解放後のWriterでも「スタッツ閲覧」から.bbstats／.bbplayer／.bbfolderを読み込めます。読み込んだ試合は、ライブ記録へ戻して数値を編集することはできません。</p>
+
+      <h2 id="folder-sharing">フォルダごと共有する</h2>
+      <ol>
+        <li>Writerの「スタッツ閲覧」またはReaderで「試合別」を開きます。</li>
+        <li>渡したいフォルダを長押しして「フォルダを書き出す」を選びます。フォルダ内上部の共有ボタンからも進めます。</li>
+        <li>保存・共有先を選び、作成した.bbfolderを相手へ渡します。</li>
+        <li>相手のWriterまたはReaderでファイルを読み込むと、「試合」の最上位へ新しいフォルダが追加されます。</li>
+      </ol>
+      <p>
+        サブフォルダと保存済み試合をまとめて渡せます。記録途中・ゴミ箱内のデータは含みません。
+        送る側・受け取る側とも、.bbfolderに対応した版へ更新してください。
+        容量の案内が出て書き出せない場合は、サブフォルダに分けて共有してください。
+      </p>
+      <ul>
+        <li>同名のフォルダがあると「大会のコピー1」「大会のコピー2」…のように空いている番号を付けます。既存フォルダへ自動で統合はしません。</li>
+        <li>同じIDの試合が端末にある場合は、既存の内容・配置を維持してスキップします。ゴミ箱内の試合も自動復元しません。</li>
+        <li>読み込み後に追加件数・スキップ件数を表示します。すべて既存の試合なら、フォルダ構造だけが追加されます。</li>
+      </ul>
 
       <div class="important">
         <strong>共有前に相手を確認してください</strong>
         <p>
           .bbteamにはチーム名・背番号・選手名、.bbstatsにはチーム名と選手名、
-          .bbplayerには対象選手名などが含まれます。
+          .bbplayerには対象選手名、.bbfolderにはフォルダ名と各試合のチーム名・選手名などが含まれます。
           個人を特定できる情報として扱い、必要な相手だけへ共有してください。
         </p>
       </div>
@@ -164,10 +197,18 @@
         <li>ゴミ箱にあるデータは、再読み込みだけでは自動復元されません。</li>
       </ul>
 
+      <h2>選手統合とフォルダの扱い</h2>
+      <p>
+        .bbstatsは各試合の選手登録を保持し、送信元で設定した手動統合の関係は含みません。
+        統合選手の.bbplayerには元の登録と統合関係が含まれ、受信側でも統合状態を扱えます。
+        受信側に既存の統合設定がある場合は、その設定を優先します。.bbteamは元のチーム名簿を保持します。
+      </p>
+      <p>試合フォルダの階層と配置を渡す場合は.bbfolderを使います。.bbstats／.bbplayer／.bbteamにはフォルダ階層を含みません。端末間で自動同期はされません。</p>
+
       <h2>読み込めない場合</h2>
       <ul>
-        <li>ファイル名の末尾が.bbteam、.bbstats、.bbplayerのいずれかか確認します。</li>
-        <li>.bbteamはWriter、.bbstats／.bbplayerはReaderで開きます。</li>
+        <li>ファイル名の末尾が.bbteam、.bbstats、.bbplayer、.bbfolderのいずれかか確認します。</li>
+        <li>.bbteamはWriter、.bbstats／.bbplayer／.bbfolderはWriterまたはReaderで開きます。Writerは全機能解放が必要です。</li>
         <li>拡張子だけを変更したファイルは使用できません。</li>
         <li>古い開発用形式、壊れたファイル、未対応の新形式は安全のため拒否されます。</li>
         <li>送信元でWriter／Readerからもう一度書き出してもらいます。</li>
